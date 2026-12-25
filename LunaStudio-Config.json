@@ -1,0 +1,14 @@
+{
+  "discord": {
+    "guildId": "1581554541034471457",
+    "allowedRoleIds": [
+      "1581644133427323013"
+    ],
+    "inviteUrl": "https://discord.gg/5MhRKHfYf6"
+  },
+  "auth": {
+    "checkIntervalSeconds": 60,
+    "maintenanceMode": false
+  },
+  "configRefreshSeconds": 60
+}
