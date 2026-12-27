@@ -1,0 +1,25 @@
+name: Official catalog notifications
+on:
+  push:
+    branches: [main]
+    paths: ['catalogs/*.json']
+permissions:
+  contents: read
+concurrency:
+  group: official-catalog-notifications
+  cancel-in-progress: false
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/notify.mjs
+        env:
+          BEFORE_SHA: ${{ github.event.before }}
+          BYPASS_WEBHOOK: ${{ secrets.BYPASS_WEBHOOK }}
+          ONLINE_WEBHOOK: ${{ secrets.ONLINE_WEBHOOK }}
