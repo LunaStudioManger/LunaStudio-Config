@@ -1,7 +1,10 @@
 import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 const before = process.env.BEFORE_SHA;
-if (!/^[a-f0-9]{40}$/.test(before || '') || /^0+$/.test(before)) throw new Error('Missing baseline commit');
+if (!/^[a-f0-9]{40}$/.test(before || '') || /^0+$/.test(before)) {
+    console.log('No baseline commit. Skipping notification.');
+    process.exit(0);
+}
 for (const [file, category, secret] of [['catalogs/updates.json','게임 업데이트','BYPASS_WEBHOOK'], ['catalogs/online.json','온라인','ONLINE_WEBHOOK']]) {
   let old;
   try { old = execFileSync('git',['show',`${before}:${file}`],{encoding:'utf8',stdio:['ignore','pipe','ignore']}); } catch { console.log(`Baseline unavailable: ${file}; skipping`); continue; }
