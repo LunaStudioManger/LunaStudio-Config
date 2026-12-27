@@ -1,5 +1,6 @@
 name: Official catalog notifications
 on:
+  workflow_dispatch:
   push:
     branches: [main]
     paths: ['catalogs/*.json']
