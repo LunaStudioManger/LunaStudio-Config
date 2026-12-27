@@ -4,11 +4,12 @@
     "allowedRoleIds": [
       "1581644133427323013"
     ],
-    "inviteUrl": "https://discord.gg/5MhRKHfYf6"
+    "inviteUrl": "https://discord.gg/5MhRKHfYf6",
+    "clientId": "1576452595655114915"
   },
   "auth": {
-    "checkIntervalSeconds": 60,
-    "maintenanceMode": false
+    "maintenanceMode": false,
+    "checkIntervalSeconds": 60
   },
   "configRefreshSeconds": 60
 }
