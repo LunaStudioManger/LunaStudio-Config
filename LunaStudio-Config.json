@@ -8,7 +8,7 @@
     "clientId": "1576452595655114915"
   },
   "auth": {
-    "maintenanceMode": false,
+    "maintenanceMode": true,
     "checkIntervalSeconds": 60
   },
   "configRefreshSeconds": 60
